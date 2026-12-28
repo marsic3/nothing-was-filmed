@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nothing here was filmed: prompts for Claude Code</title>
+<meta name="description" content="Twelve shots made entirely in code, each with its Claude Code prompt.">
+<meta property="og:title" content="Nothing here was filmed"><meta property="og:description" content="Twelve shots made entirely in code. Take the prompts."><meta property="og:url" content="https://marsic3.github.io/nothing-was-filmed/"><meta property="og:image" content="https://marsic3.github.io/nothing-was-filmed/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="1tap-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f6f3ff;--dim:#c3b6ec;--night:#260a70;--card:#150443;--line:#34207a;--btn:#371d8c;--link:#b9a4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.5 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(36px,8vh,96px) clamp(36px,6vh,72px)}
+h1{font-weight:700;font-size:clamp(52px,7.6vw,104px);line-height:.9;letter-spacing:-.05em;margin:0 0 22px}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:var(--dim);max-width:30em;margin:0;text-wrap:pretty}.lead b{color:var(--ink);font-weight:600}
+.gate{background:var(--card);border-radius:22px;padding:24px}
+.gate h2{font-size:23px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px;font-weight:650}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;border-top:1px solid var(--line)}
+.box{width:22px;height:22px;border-radius:6px;background:#3a2487;transition:background .2s}li.done .box{background:#fff}
+li.done .t{color:var(--dim)}.t{font-weight:500}
+a.go{display:grid;place-items:center;min-height:44px;min-width:92px;padding:0 16px;border-radius:11px;background:var(--btn);color:var(--ink);text-decoration:none;font-weight:600}a.go:hover{background:#452aa0}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.big{width:100%;min-height:56px;border-radius:14px;background:#fff;color:#150443;font-weight:700;font-size:18px;margin-top:16px}.big:disabled{background:var(--btn);color:var(--dim);cursor:not-allowed}
+.fine{font-size:15px;color:var(--dim);margin:12px 0 0}.fine a,footer a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}[hidden]{display:none!important}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:64px}
+.me{display:block;width:132px;height:auto;margin:0 0 -1px 28px;shape-rendering:crispEdges}
+.shot{display:block;width:100%;padding:0;background:var(--card);border-radius:16px;overflow:hidden;text-align:left}
+.shot video{display:block;width:100%;height:auto}
+.cap{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px 13px}.cap b{font-weight:600}.cap span{color:var(--dim);font-size:15px;white-space:nowrap}
+.open .cap span{color:var(--link)}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:22px;width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#0d0424e6}
+.in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;padding:24px}.in video{width:100%;max-height:72dvh;object-fit:contain;border-radius:14px;background:var(--night);position:sticky;top:24px}
+.in h3{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin:0 0 4px;padding-right:60px}.in p{margin:0 0 16px;color:var(--dim)}
+pre{white-space:pre-wrap;font:inherit;font-size:16px;line-height:1.55;margin:18px 0 0;overflow-wrap:anywhere}.x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:12px;background:var(--btn);font-size:22px;z-index:2}
+.in .big{margin-top:0}
+footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);font-size:15px}
+@media(max-width:900px){header{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:36px}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.in{grid-template-columns:minmax(0,1fr)}.in video{position:static;max-height:46dvh}}
+@media(max-width:560px){.wall{grid-template-columns:minmax(0,1fr)}.gate{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<div class="wrap">
+<header>
+  <div><h1>Nothing here was filmed.</h1><p class="lead"><b>Twelve shots, made entirely in code.</b> No camera, no 3D app, no AI video. I'm in the first six. Swap in your own profile picture and you're in them instead.</p></div>
+  <div><svg class="me" id="me" viewBox="0 0 13 16" aria-hidden="true"></svg><section class="gate" id="gate" aria-labelledby="gh">
+    <div id="locked"><h2 id="gh">Five taps to open the prompts</h2><ol id="steps"></ol>
+      <button class="big" id="unlock" disabled>Open the prompts</button>
+      <p class="fine">No sign-in. This page can't see your X account, so it takes your word for it.</p></div>
+    <div id="opened" hidden><h2>They're yours.</h2><p class="fine" style="margin:0">Pick any shot below, or take all twelve. Each one took Claude Code 15 to 60 minutes to build. New to this? Start with <a href="https://gist.github.com/marsic3/cf29ab1506ff6289145e774b772fda14" target="_blank" rel="noopener">the setup file</a>.</p>
+      <button class="big" id="all">Copy all twelve prompts</button></div>
+    <p class="fine" id="say" role="status"></p>
+  </section></div>
+</header>
+<main class="wall" id="wall"></main>
+<footer>Made by <a href="https://x.com/marsic33">@marsic33</a> for <a href="https://1tap.trade/?utm_source=prompts">1tap</a>, a game on the live SOL price.</footer>
+</div>
+<dialog id="d" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><div class="in"><video id="dv" muted loop playsinline></video><div><h3 id="dt"></h3><p id="how"></p><button class="big" id="copy">Copy the prompt</button><pre id="dp"></pre></div></div></dialog>
+<script type="module">
+import { SHOTS, RULES } from './prompts.js'
+import { POST } from './config.js'
+const $ = i => document.getElementById(i), id = POST.match(/status\/(\d+)/)?.[1], post = POST || 'https://x.com/marsic33', X = 'https://x.com/intent/'
+const STEPS = [
+  ['f1', 'Follow @marsic33', 'Follow', X + 'follow?screen_name=marsic33'],
+  ['f2', 'Follow @1taptrade', 'Follow', X + 'follow?screen_name=1taptrade'],
+  ['like', 'Like the post', 'Like', id ? X + 'like?tweet_id=' + id : post],
+  ['rt', 'Repost it', 'Repost', id ? X + 'retweet?tweet_id=' + id : post],
+  ['bm', 'Bookmark it', 'Bookmark', post]]
+let st = { done: [], open: false }; try { st = { ...st, ...JSON.parse(localStorage.shots || '{}') } } catch { }
+const save = () => { try { localStorage.shots = JSON.stringify(st) } catch { } }
+const text = s => `${s.prompt}\n\n${RULES}`
+for (const [k, t, b, href] of STEPS) {
+  const li = document.createElement('li'); li.dataset.k = k; li.innerHTML = `<span class="box"></span><span class="t">${t}</span><a class="go" target="_blank" rel="noopener" href="${href}" aria-label="${t}">${b}</a>`
+  li.querySelector('a').onclick = () => { if (!st.done.includes(k)) st.done.push(k); save(); paint() }; $('steps').append(li)
+}
+for (const s of SHOTS) {
+  const b = document.createElement('button'), [w, h] = [1080, 1350]; b.className = 'shot'
+  b.innerHTML = `<video muted loop playsinline preload="none" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" poster="clips/${s.id}.jpg" src="clips/${s.id}.mp4"></video><div class="cap"><b>${s.name}</b><span></span></div>`
+  b.onclick = () => st.open ? show(s) : ($('gate').scrollIntoView({ block: 'center' }), $('say').textContent = 'Finish the five steps to open this prompt.'); $('wall').append(b)
+}
+// me, from my profile picture. The eyes follow you.
+const G = '...KKKKKK....|..KKKKKKKKK..|.KKKKKKKKKKK.|.KKKKKKKKKKKK|.KKKKKKKKKKKK|.KKKKKKKKKKKK|.KKKKKKKKKKKK|..KKKKKKKKKK.|...KKKKKKKK..|....KKKKKKK..|...KKKKKKK...|..KgKKKKKKK..|.KgGGGGGGGGK.|KgGGGGGGGGGGK|KGGGGGGGGKWGG|KGGGGGGGGGGGG'.split('|'), C = { K: '#000', G: '#335204', g: '#1c3002', W: '#fff' }
+$('me').innerHTML = G.map((r, y) => [...r].map((c, x) => C[c] ? `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[c]}"/>` : '').join('')).join('') + '<g id="eyes"><rect x="5" y="4" width="2" height="2" fill="#fff"/><rect x="9" y="4" width="2" height="2" fill="#fff"/></g>'
+addEventListener('pointermove', e => { const r = $('me').getBoundingClientRect(), dx = e.clientX - r.left - r.width * .6, dy = e.clientY - r.top - r.height * .3, s = v => Math.abs(v) < 60 ? 0 : Math.sign(v); $('eyes').setAttribute('transform', `translate(${s(dx)} ${s(dy)})`) })
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !calm ? e.target.play().catch(() => { }) : e.target.pause()), { threshold: .15 }); document.querySelectorAll('.shot video').forEach(v => io.observe(v))
+function paint() {
+  for (const li of $('steps').children) li.classList.toggle('done', st.done.includes(li.dataset.k))
+  const left = STEPS.length - st.done.length; $('unlock').disabled = left > 0; $('unlock').textContent = left > 0 ? `${left} to go` : 'Open the prompts'
+  $('locked').hidden = st.open; $('opened').hidden = !st.open; document.querySelectorAll('.shot').forEach(b => { b.classList.toggle('open', st.open); b.querySelector('span').textContent = st.open ? 'Get the prompt' : 'Locked' })
+}
+$('unlock').onclick = () => { st.open = true; save(); $('say').textContent = ''; paint() }
+async function copy(t, btn, label) { try { await navigator.clipboard.writeText(t); btn.textContent = 'Copied. Paste it into Claude Code' } catch { btn.textContent = "Couldn't copy. Select the text instead" } setTimeout(() => btn.textContent = label, 2400) }
+$('all').onclick = e => copy(SHOTS.map((s, i) => `# ${i + 1}. ${s.name}\n\n${s.prompt}`).join('\n\n---\n\n') + `\n\n---\n\n# Rules for every shot\n\n${RULES}`, e.target, 'Copy all twelve prompts')
+function show(s) { $('how').textContent = s.prompt.startsWith('REFERENCES') ? 'Save your profile picture as pfp.png in an empty folder, and your banner as banner.png. Then paste this into Claude Code there.' : 'Paste this into Claude Code in an empty folder.'; $('dt').textContent = s.name; $('dp').textContent = text(s); $('dv').poster = `clips/${s.id}.jpg`; $('dv').src = `clips/${s.id}.mp4`; $('copy').onclick = e => copy(text(s), e.target, 'Copy the prompt'); $('d').showModal(); $('d').scrollTop = 0; if (!calm) $('dv').play().catch(() => { }) }
+$('dx').onclick = () => $('d').close(); $('d').onclick = e => e.target === $('d') && $('d').close(); $('d').onclose = () => $('dv').pause()
+paint()
+</script>
