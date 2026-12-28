@@ -38,10 +38,10 @@ footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);fon
 @media(max-width:900px){header{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:36px}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.in{grid-template-columns:minmax(0,1fr)}.in video{position:static;max-height:46dvh}}
 @media(max-width:560px){.wall{grid-template-columns:minmax(0,1fr)}.gate{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+.logos{display:flex;flex-wrap:wrap;gap:16px clamp(20px,3vw,40px);margin:30px 0 0}.logos figure{margin:0}.logos figcaption{color:var(--dim);font-size:15px;margin:0 0 6px}.logos img{display:block;height:44px;width:auto}.logos .gpt{margin-left:-7px}</style>
 <div class="wrap">
 <header>
-  <div><h1>Nothing here was filmed.</h1><p class="lead"><b>Twelve shots, each one-shotted in code, then polished a bit.</b> No camera, no 3D app, no AI video. You can make anything you want with just code. Start with these prompts, and put your own profile picture in the first six.</p></div>
+  <div><h1>Nothing here was filmed.</h1><p class="lead"><b>Twelve shots, each one-shotted in code, then polished a bit.</b> No camera, no 3D app, no AI video. You can make anything you want with just code. Start with these prompts, and put your own profile picture in the first six.</p><div class="logos"><figure><figcaption>Made with</figcaption><img src="logos/claude-code.svg" alt="Claude Code"></figure><figure><figcaption>Also try them in</figcaption><img class="gpt" src="logos/chatgpt.svg" alt="ChatGPT"></figure></div></div>
   <div><svg class="me" id="me" viewBox="0 0 13 16" aria-hidden="true"></svg><section class="gate" id="gate" aria-labelledby="gh">
     <div id="locked"><h2 id="gh">Five taps to open the prompts</h2><ol id="steps"></ol>
       <button class="big" id="unlock" disabled>Open the prompts</button>
