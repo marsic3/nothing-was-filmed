@@ -27,11 +27,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .me{display:block;width:132px;height:auto;margin:0 0 -1px 28px;shape-rendering:crispEdges}
 .shot{display:block;width:100%;padding:0;background:var(--card);border-radius:16px;overflow:hidden;text-align:left}
 .shot video{display:block;width:100%;height:auto}
-.cap{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px 13px}.cap b{font-weight:600}.cap span{color:var(--dim);font-size:15px;white-space:nowrap}
+.cap{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px 13px}.cap b{font-weight:600}.cap small{display:block;font-weight:400;font-size:15px;color:var(--dim)}.cap span{color:var(--dim);font-size:15px;white-space:nowrap}
 .open .cap span{color:var(--link)}
 dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:22px;width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#0d0424e6}
 .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;padding:24px}.in video{width:100%;max-height:72dvh;object-fit:contain;border-radius:14px;background:var(--night);position:sticky;top:24px}
-.in h3{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin:0 0 4px;padding-right:60px}.in p{margin:0 0 16px;color:var(--dim)}
+.in h3{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin:0 0 4px;padding-right:60px}.in p{margin:0 0 16px;color:var(--dim)}.in p.fine{margin:12px 0 0}
 pre{white-space:pre-wrap;font:inherit;font-size:16px;line-height:1.55;margin:18px 0 0;overflow-wrap:anywhere}.x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:12px;background:var(--btn);font-size:22px;z-index:2}
 .in .big{margin-top:0}
 footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);font-size:15px}
@@ -46,7 +46,7 @@ footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);fon
     <div id="locked"><h2 id="gh">Five taps to open the prompts</h2><ol id="steps"></ol>
       <button class="big" id="unlock" disabled>Open the prompts</button>
       <p class="fine">No sign-in. This page can't see your X account, so it takes your word for it.</p></div>
-    <div id="opened" hidden><h2>They're yours.</h2><p class="fine" style="margin:0">Pick any shot below, or take all twelve. Each one took Claude Code 15 to 60 minutes to build. New to this? Start with <a href="https://gist.github.com/marsic3/cf29ab1506ff6289145e774b772fda14" target="_blank" rel="noopener">the setup file</a>.</p>
+    <div id="opened" hidden><h2>They're yours.</h2><p class="fine" style="margin:0">Pick any shot below, or take all twelve. Each one took Claude Code 15 to 60 minutes and $4 to $8 of tokens at API prices. On a Claude plan it counts towards your limits instead. New to this? Start with <a href="https://gist.github.com/marsic3/cf29ab1506ff6289145e774b772fda14" target="_blank" rel="noopener">the setup file</a>.</p>
       <button class="big" id="all">Copy all twelve prompts</button></div>
     <p class="fine" id="say" role="status"></p>
   </section></div>
@@ -54,7 +54,7 @@ footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);fon
 <main class="wall" id="wall"></main>
 <footer>Made by <a href="https://x.com/marsic33">@marsic33</a> for <a href="https://1tap.trade/?utm_source=prompts">1tap</a>, a game on the live SOL price.</footer>
 </div>
-<dialog id="d" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><div class="in"><video id="dv" muted loop playsinline></video><div><h3 id="dt"></h3><p id="how"></p><button class="big" id="copy">Copy the prompt</button><pre id="dp"></pre></div></div></dialog>
+<dialog id="d" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><div class="in"><video id="dv" muted loop playsinline></video><div><h3 id="dt"></h3><p id="how"></p><button class="big" id="copy">Copy the prompt</button><p id="dc" class="fine"></p><pre id="dp"></pre></div></div></dialog>
 <script type="module">
 import { SHOTS, RULES } from './prompts.js'
 import { POST } from './config.js'
@@ -67,6 +67,7 @@ const STEPS = [
   ['bm', 'Bookmark it', 'Bookmark', post]]
 let st = { done: [], open: false }; try { st = { ...st, ...JSON.parse(localStorage.shots || '{}') } } catch { }
 const save = () => { try { localStorage.shots = JSON.stringify(st) } catch { } }
+const cost = s => `$${s.cost[0].toFixed(2)} in tokens`
 const text = s => `${s.prompt}\n\n${RULES}`
 for (const [k, t, b, href] of STEPS) {
   const li = document.createElement('li'); li.dataset.k = k; li.innerHTML = `<span class="box"></span><span class="t">${t}</span><a class="go" target="_blank" rel="noopener" href="${href}" aria-label="${t}">${b}</a>`
@@ -74,7 +75,7 @@ for (const [k, t, b, href] of STEPS) {
 }
 for (const s of SHOTS) {
   const b = document.createElement('button'), [w, h] = [1080, 1350]; b.className = 'shot'
-  b.innerHTML = `<video muted loop playsinline preload="none" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" poster="clips/${s.id}.jpg" src="clips/${s.id}.mp4"></video><div class="cap"><b>${s.name}</b><span></span></div>`
+  b.innerHTML = `<video muted loop playsinline preload="none" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" poster="clips/${s.id}.jpg" src="clips/${s.id}.mp4"></video><div class="cap"><b>${s.name}<small>${cost(s)}</small></b><span></span></div>`
   b.onclick = () => st.open ? show(s) : ($('gate').scrollIntoView({ block: 'center' }), $('say').textContent = 'Finish the five steps to open this prompt.'); $('wall').append(b)
 }
 // me, from my profile picture. The eyes follow you.
@@ -91,7 +92,7 @@ function paint() {
 $('unlock').onclick = () => { st.open = true; save(); $('say').textContent = ''; paint() }
 async function copy(t, btn, label) { try { await navigator.clipboard.writeText(t); btn.textContent = 'Copied. Paste it into Claude Code' } catch { btn.textContent = "Couldn't copy. Select the text instead" } setTimeout(() => btn.textContent = label, 2400) }
 $('all').onclick = e => copy(SHOTS.map((s, i) => `# ${i + 1}. ${s.name}\n\n${s.prompt}`).join('\n\n---\n\n') + `\n\n---\n\n# Rules for every shot\n\n${RULES}`, e.target, 'Copy all twelve prompts')
-function show(s) { $('how').textContent = s.prompt.startsWith('REFERENCES') ? 'Save your profile picture as pfp.png in an empty folder, and your banner as banner.png. Then paste this into Claude Code there.' : 'Paste this into Claude Code in an empty folder.'; $('dt').textContent = s.name; $('dp').textContent = text(s); $('dv').poster = `clips/${s.id}.jpg`; $('dv').src = `clips/${s.id}.mp4`; $('copy').onclick = e => copy(text(s), e.target, 'Copy the prompt'); $('d').showModal(); $('d').scrollTop = 0; if (!calm) $('dv').play().catch(() => { }) }
+function show(s) { $('how').textContent = s.prompt.startsWith('REFERENCES') ? 'Save your profile picture as pfp.png in an empty folder, and your banner as banner.png. Then paste this into Claude Code there.' : 'Paste this into Claude Code in an empty folder.'; $('dt').textContent = s.name; $('dc').textContent = `Mine used ${s.cost[1]} million tokens, $${s.cost[0].toFixed(2)} at API prices. Yours will vary.`; $('dp').textContent = text(s); $('dv').poster = `clips/${s.id}.jpg`; $('dv').src = `clips/${s.id}.mp4`; $('copy').onclick = e => copy(text(s), e.target, 'Copy the prompt'); $('d').showModal(); $('d').scrollTop = 0; if (!calm) $('dv').play().catch(() => { }) }
 $('dx').onclick = () => $('d').close(); $('d').onclick = e => e.target === $('d') && $('d').close(); $('d').onclose = () => $('dv').pause()
 paint()
 </script>
