@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nothing here was filmed: prompts for Claude Code</title>
-<meta name="description" content="Six shots made entirely in code, each with its Claude Code prompt.">
-<meta property="og:title" content="Nothing here was filmed"><meta property="og:description" content="Six shots made entirely in code. Take the prompts."><meta property="og:url" content="https://marsic3.github.io/nothing-was-filmed/"><meta property="og:image" content="https://marsic3.github.io/nothing-was-filmed/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<title>Your pfp can act: prompts for Claude Code</title>
+<meta name="description" content="Six jokes made entirely in code. Take the prompts and put your own pfp in them.">
+<meta property="og:title" content="Your pfp can act"><meta property="og:description" content="Six jokes, made entirely in code. Take the prompts and put your own pfp in them."><meta property="og:url" content="https://marsic3.github.io/nothing-was-filmed/"><meta property="og:image" content="https://marsic3.github.io/nothing-was-filmed/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="1tap-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
@@ -10,7 +10,7 @@
 body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.5 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(36px,8vh,96px) clamp(36px,6vh,72px)}
-h1{font-weight:700;font-size:clamp(52px,7.6vw,104px);line-height:.9;letter-spacing:-.05em;margin:0 0 22px}
+h1{font-weight:700;font-size:clamp(52px,7.6vw,104px);line-height:.9;letter-spacing:-.05em;margin:0 0 22px;text-wrap:balance}
 .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:var(--dim);max-width:30em;margin:0;text-wrap:pretty}.lead b{color:var(--ink);font-weight:600}
 .gate{background:var(--card);border-radius:22px;padding:24px}
 .gate h2{font-size:23px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px;font-weight:650}
@@ -41,12 +41,12 @@ footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);fon
 .logos{display:flex;flex-wrap:wrap;gap:16px clamp(20px,3vw,40px);margin:30px 0 0}.logos figure{margin:0}.logos figcaption{color:var(--dim);font-size:15px;margin:0 0 6px}.logos img{display:block;height:44px;width:auto}.logos .gpt{margin-left:-7px}</style>
 <div class="wrap">
 <header>
-  <div><h1>Nothing here was filmed.</h1><p class="lead"><b>Six shots, each one-shotted in code, then polished a bit.</b> No camera, no 3D app, no AI video. You can make anything you want with just code. Start with these prompts, and put your own profile picture in every one.</p><div class="logos"><figure><figcaption>Made with</figcaption><img src="logos/claude-code.svg" alt="Claude Code"></figure><figure><figcaption>Also try them in</figcaption><img class="gpt" src="logos/chatgpt.svg" alt="ChatGPT"></figure></div></div>
+  <div><h1>Your pfp can act.</h1><p class="lead"><b>Six jokes, made entirely in code.</b> No AI video, no animation app. Each film plays twice: once with my NFT, once with somebody else’s. Take the prompt, put your own picture in the folder, and the next one is yours.</p><div class="logos"><figure><figcaption>Made with</figcaption><img src="logos/claude-code.svg" alt="Claude Code"></figure><figure><figcaption>Also try them in</figcaption><img class="gpt" src="logos/chatgpt.svg" alt="ChatGPT"></figure></div></div>
   <div><svg class="me" id="me" viewBox="0 0 13 16" aria-hidden="true"></svg><section class="gate" id="gate" aria-labelledby="gh">
     <div id="locked"><h2 id="gh">Five taps to open the prompts</h2><ol id="steps"></ol>
       <button class="big" id="unlock" disabled>Open the prompts</button>
       <p class="fine">No sign-in. This page can't see your X account, so it takes your word for it.</p></div>
-    <div id="opened" hidden><h2>They're yours.</h2><p class="fine" style="margin:0">Pick any shot below, or take all six. Each one took Claude Code 15 to 60 minutes to build. New to this? Start with <a href="https://gist.github.com/marsic3/cf29ab1506ff6289145e774b772fda14" target="_blank" rel="noopener">the setup file</a>.</p>
+    <div id="opened" hidden><h2>They're yours.</h2><p class="fine" style="margin:0">Pick any joke below, or take all six. In my two test runs, Claude Code needed about 6 minutes per film. New to this? Start with <a href="https://gist.github.com/marsic3/cf29ab1506ff6289145e774b772fda14" target="_blank" rel="noopener">the setup file</a>.</p>
       <button class="big" id="all">Copy all six prompts</button></div>
     <p class="fine" id="say" role="status"></p>
   </section></div>
@@ -54,7 +54,7 @@ footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);fon
 <main class="wall" id="wall"></main>
 <footer>Made by <a href="https://x.com/marsic33">@marsic33</a> for <a href="https://1tap.trade/?utm_source=prompts">1tap</a>, a game on the live SOL price.</footer>
 </div>
-<dialog id="d" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><div class="in"><video id="dv" muted loop playsinline></video><div><h3 id="dt"></h3><p id="how"></p><button class="big" id="copy">Copy the prompt</button><pre id="dp"></pre></div></div></dialog>
+<dialog id="d" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><div class="in"><video id="dv" loop playsinline controls></video><div><h3 id="dt"></h3><p id="how"></p><button class="big" id="copy">Copy the prompt</button><pre id="dp"></pre></div></div></dialog>
 <script type="module">
 import { SHOTS, RULES } from './prompts.js'
 import { POST } from './config.js'
@@ -90,8 +90,8 @@ function paint() {
 }
 $('unlock').onclick = () => { st.open = true; save(); $('say').textContent = ''; paint() }
 async function copy(t, btn, label) { try { await navigator.clipboard.writeText(t); btn.textContent = 'Copied. Paste it into Claude Code' } catch { btn.textContent = "Couldn't copy. Select the text instead" } setTimeout(() => btn.textContent = label, 2400) }
-$('all').onclick = e => copy(SHOTS.map((s, i) => `# ${i + 1}. ${s.name}\n\n${s.prompt}`).join('\n\n---\n\n') + `\n\n---\n\n# Rules for every shot\n\n${RULES}`, e.target, 'Copy all six prompts')
-function show(s) { $('how').textContent = s.prompt.startsWith('REFERENCES') ? 'Save your profile picture as pfp.png in an empty folder, and your banner as banner.png if you have one. Then paste this into Claude Code there.' : 'Paste this into Claude Code in an empty folder.'; $('dt').textContent = s.name; $('dp').textContent = text(s); $('dv').poster = `clips/${s.id}.jpg`; $('dv').src = `clips/${s.id}.mp4`; $('copy').onclick = e => copy(text(s), e.target, 'Copy the prompt'); $('d').showModal(); $('d').scrollTop = 0; if (!calm) $('dv').play().catch(() => { }) }
+$('all').onclick = e => copy(SHOTS.map((s, i) => `# ${i + 1}. ${s.name}\n\n${s.prompt}`).join('\n\n---\n\n') + `\n\n---\n\n# Rules for every film\n\n${RULES}`, e.target, 'Copy all six prompts')
+function show(s) { $('how').textContent = 'Save your NFT or profile picture as pfp.png in an empty folder. Then paste this into Claude Code there.'; $('dt').textContent = s.name; $('dp').textContent = text(s); $('dv').poster = `clips/${s.id}.jpg`; $('dv').src = `clips/${s.id}.mp4`; $('copy').onclick = e => copy(text(s), e.target, 'Copy the prompt'); $('d').showModal(); $('d').scrollTop = 0; if (!calm) $('dv').play().catch(() => { }) }
 $('dx').onclick = () => $('d').close(); $('d').onclick = e => e.target === $('d') && $('d').close(); $('d').onclose = () => $('dv').pause()
 paint()
 </script>
