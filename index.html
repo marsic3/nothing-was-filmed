@@ -21,7 +21,7 @@ li.done .t{color:var(--dim)}.t{font-weight:500}
 a.go{display:grid;place-items:center;min-height:44px;min-width:92px;padding:0 16px;border-radius:11px;background:var(--btn);color:var(--ink);text-decoration:none;font-weight:600}a.go:hover{background:#452aa0}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 .big{width:100%;min-height:56px;border-radius:14px;background:#fff;color:#150443;font-weight:700;font-size:18px;margin-top:16px}.big:disabled{background:var(--btn);color:var(--dim);cursor:not-allowed}
-.fine{font-size:15px;color:var(--dim);margin:12px 0 0}.fine a,footer a{color:var(--link)}
+.fine{font-size:15px;color:var(--dim);margin:12px 0 0}.yours{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-weight:500}.fine a,footer a{color:var(--link)}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px}[hidden]{display:none!important}
 .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:64px}
 .me{display:block;width:132px;height:auto;margin:0 0 -1px 28px;shape-rendering:crispEdges}
@@ -43,11 +43,12 @@ footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);fon
 <header>
   <div><h1>Your pfp can act.</h1><p class="lead"><b>Six jokes, made entirely in code.</b> No AI video, no animation app. Each film plays twice: once with my NFT, once with somebody else’s. Take the prompt, put your own picture in the folder, and the next one is yours.</p><div class="logos"><figure><figcaption>Made with</figcaption><img src="logos/claude-code.svg" alt="Claude Code"></figure><figure><figcaption>Also try them in</figcaption><img class="gpt" src="logos/chatgpt.svg" alt="ChatGPT"></figure></div></div>
   <div><svg class="me" id="me" viewBox="0 0 13 16" aria-hidden="true"></svg><section class="gate" id="gate" aria-labelledby="gh">
-    <div id="locked"><h2 id="gh">Five taps to open the prompts</h2><ol id="steps"></ol>
+    <div id="locked"><h2 id="gh">Two follows open the prompts</h2><ol id="steps"></ol>
       <button class="big" id="unlock" disabled>Open the prompts</button>
       <p class="fine">No sign-in. This page can't see your X account, so it takes your word for it.</p></div>
     <div id="opened" hidden><h2>They're yours.</h2><p class="fine" style="margin:0">Pick any joke below, or take all six. In my two test runs, Claude Code needed about 6 minutes per film. New to this? Start with <a href="https://gist.github.com/marsic3/cf29ab1506ff6289145e774b772fda14" target="_blank" rel="noopener">the setup file</a>.</p>
-      <button class="big" id="all">Copy all six prompts</button></div>
+      <button class="big" id="all">Copy all six prompts</button>
+      <div class="yours"><span>Made one with your pfp?</span><a class="go" id="yours" target="_blank" rel="noopener">Post yours</a></div></div>
     <p class="fine" id="say" role="status"></p>
   </section></div>
 </header>
@@ -58,13 +59,10 @@ footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);fon
 <script type="module">
 import { SHOTS, RULES } from './prompts.js'
 import { POST } from './config.js'
-const $ = i => document.getElementById(i), id = POST.match(/status\/(\d+)/)?.[1], post = POST || 'https://x.com/marsic33', X = 'https://x.com/intent/'
+const $ = i => document.getElementById(i), X = 'https://x.com/intent/'
 const STEPS = [
   ['f1', 'Follow @marsic33', 'Follow', X + 'follow?screen_name=marsic33'],
-  ['f2', 'Follow @1taptrade', 'Follow', X + 'follow?screen_name=1taptrade'],
-  ['like', 'Like the post', 'Like', id ? X + 'like?tweet_id=' + id : post],
-  ['rt', 'Repost it', 'Repost', id ? X + 'retweet?tweet_id=' + id : post],
-  ['bm', 'Bookmark it', 'Bookmark', post]]
+  ['f2', 'Follow @1taptrade', 'Follow', X + 'follow?screen_name=1taptrade']]
 let st = { done: [], open: false }; try { st = { ...st, ...JSON.parse(localStorage.shots || '{}') } } catch { }
 const save = () => { try { localStorage.shots = JSON.stringify(st) } catch { } }
 const text = s => `${s.prompt}\n\n${RULES}`
@@ -75,7 +73,7 @@ for (const [k, t, b, href] of STEPS) {
 for (const s of SHOTS) {
   const b = document.createElement('button'), [w, h] = [1080, 1350]; b.className = 'shot'
   b.innerHTML = `<video muted loop playsinline preload="none" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" poster="clips/${s.id}.jpg" src="clips/${s.id}.mp4"></video><div class="cap"><b>${s.name}</b><span></span></div>`
-  b.onclick = () => st.open ? show(s) : ($('gate').scrollIntoView({ block: 'center' }), $('say').textContent = 'Finish the five steps to open this prompt.'); $('wall').append(b)
+  b.onclick = () => st.open ? show(s) : ($('gate').scrollIntoView({ block: 'center' }), $('say').textContent = 'Follow both accounts to open this prompt.'); $('wall').append(b)
 }
 // me, from my profile picture. The eyes follow you.
 const G = '...KKKKKK....|..KKKKKKKKK..|.KKKKKKKKKKK.|.KKKKKKKKKKKK|.KKKKKKKKKKKK|.KKKKKKKKKKKK|.KKKKKKKKKKKK|..KKKKKKKKKK.|...KKKKKKKK..|....KKKKKKK..|...KKKKKKK...|..KgKKKKKKK..|.KgGGGGGGGGK.|KgGGGGGGGGGGK|KGGGGGGGGKWGG|KGGGGGGGGGGGG'.split('|'), C = { K: '#000', G: '#335204', g: '#1c3002', W: '#fff' }
@@ -85,9 +83,11 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !calm ? e.target.play().catch(() => { }) : e.target.pause()), { threshold: .15 }); document.querySelectorAll('.shot video').forEach(v => io.observe(v))
 function paint() {
   for (const li of $('steps').children) li.classList.toggle('done', st.done.includes(li.dataset.k))
-  const left = STEPS.length - st.done.length; $('unlock').disabled = left > 0; $('unlock').textContent = left > 0 ? `${left} to go` : 'Open the prompts'
+  const left = STEPS.filter(([k]) => !st.done.includes(k)).length; $('unlock').disabled = left > 0; $('unlock').textContent = left > 0 ? `${left} to go` : 'Open the prompts'
   $('locked').hidden = st.open; $('opened').hidden = !st.open; document.querySelectorAll('.shot').forEach(b => { b.classList.toggle('open', st.open); b.querySelector('span').textContent = st.open ? 'Get the prompt' : 'Locked' })
 }
+// quotes the post once its link is in config.js; until then it shares this page
+$('yours').href = X + 'post?' + new URLSearchParams({ text: 'My pfp can act.', url: POST || 'https://marsic3.github.io/nothing-was-filmed/' })
 $('unlock').onclick = () => { st.open = true; save(); $('say').textContent = ''; paint() }
 async function copy(t, btn, label) { try { await navigator.clipboard.writeText(t); btn.textContent = 'Copied. Paste it into Claude Code' } catch { btn.textContent = "Couldn't copy. Select the text instead" } setTimeout(() => btn.textContent = label, 2400) }
 $('all').onclick = e => copy(SHOTS.map((s, i) => `# ${i + 1}. ${s.name}\n\n${s.prompt}`).join('\n\n---\n\n') + `\n\n---\n\n# Rules for every film\n\n${RULES}`, e.target, 'Copy all six prompts')
