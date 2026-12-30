@@ -5,93 +5,129 @@
 <link rel="icon" href="1tap-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#f6f3ff;--dim:#c3b6ec;--night:#260a70;--card:#150443;--line:#34207a;--btn:#371d8c;--link:#b9a4ff}
+:root{color-scheme:dark;--ink:#f6f3ff;--dim:#c3b6ec;--night:#0f0333;--card:#1d0a55;--btn:#371d8c;--link:#b9a4ff;--go:#ffd84a;--bar:116px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.5 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(36px,8vh,96px) clamp(36px,6vh,72px)}
-h1{font-weight:700;font-size:clamp(52px,7.6vw,104px);line-height:.9;letter-spacing:-.05em;margin:0 0 22px}
-.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:var(--dim);max-width:30em;margin:0;text-wrap:pretty}.lead b{color:var(--ink);font-weight:600}
-.gate{background:var(--card);border-radius:22px;padding:24px}
-.gate h2{font-size:23px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px;font-weight:650}
-ol{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;border-top:1px solid var(--line)}
-.box{width:22px;height:22px;border-radius:6px;background:#3a2487;transition:background .2s}li.done .box{background:#fff}
-li.done .t{color:var(--dim)}.t{font-weight:500}
-a.go{display:grid;place-items:center;min-height:44px;min-width:92px;padding:0 16px;border-radius:11px;background:var(--btn);color:var(--ink);text-decoration:none;font-weight:600}a.go:hover{background:#452aa0}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
-.big{width:100%;min-height:56px;border-radius:14px;background:#fff;color:#150443;font-weight:700;font-size:18px;margin-top:16px}.big:disabled{background:var(--btn);color:var(--dim);cursor:not-allowed}
-.fine{font-size:15px;color:var(--dim);margin:12px 0 0}.fine a,footer a{color:var(--link)}
-:focus-visible{outline:3px solid var(--link);outline-offset:3px}[hidden]{display:none!important}
+h1{font-weight:700;letter-spacing:-.045em;line-height:.95;margin:0}
+.view{position:relative;overflow:hidden;background:var(--night)}
+.room{position:absolute;left:0;top:0;width:1537px;height:512px;transform-origin:0 0;will-change:transform}
+.room>*{position:absolute;inset:0;width:1537px;height:512px;image-rendering:pixelated}
+.view h1{position:absolute;white-space:nowrap}
+.tag{position:absolute;left:0;top:0;display:grid;place-items:center;height:44px;padding:0 16px;border-radius:12px;font-weight:600;font-size:16px;line-height:1;white-space:nowrap;text-decoration:none;background:var(--btn);color:var(--ink)}
+.tag.next{background:var(--go);color:#1c1200}.tag.on{background:#fff;color:#150443}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px 32px;align-items:center;min-height:var(--bar);padding:18px clamp(20px,3vw,44px)}
+.bar h2{font-size:21px;font-weight:650;letter-spacing:-.015em;line-height:1.25;margin:0 0 2px}.bar p{margin:0;color:var(--dim);line-height:1.4;max-width:34em;text-wrap:pretty}
+.dots{display:flex;gap:7px}.dots b{width:34px;height:14px;background:var(--btn)}.dots b.y{background:#fff}
+.acts{display:flex;gap:10px;justify-content:flex-end}
+.cta{display:grid;place-items:center;text-align:center;min-height:56px;padding:0 24px;border-radius:14px;background:var(--go);color:#1c1200;font-weight:700;font-size:18px;line-height:1.15;text-decoration:none;white-space:nowrap}.cta.w{background:#fff;color:#150443}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(32px,6vw,88px);align-items:end;padding-block:clamp(44px,8vh,84px) clamp(32px,5vh,52px)}
+.lead{font-size:clamp(19px,1.9vw,23px);line-height:1.42;color:var(--dim);max-width:31em;margin:0;text-wrap:pretty}.lead b{color:var(--ink);font-weight:600}
+.logos{display:flex;flex-wrap:wrap;gap:16px clamp(20px,3vw,40px)}.logos figure{margin:0}.logos figcaption{color:var(--dim);font-size:15px;margin:0 0 6px}.logos img{display:block;height:44px;width:auto}.logos .gpt{margin-left:-7px}
 .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:64px}
-.me{display:block;width:132px;height:auto;margin:0 0 -1px 28px;shape-rendering:crispEdges}
-.shot{display:block;width:100%;padding:0;background:var(--card);border-radius:16px;overflow:hidden;text-align:left}
-.shot video{display:block;width:100%;height:auto}
-.cap{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px 13px}.cap b{font-weight:600}.cap span{color:var(--dim);font-size:15px;white-space:nowrap}
-.open .cap span{color:var(--link)}
-dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:22px;width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#0d0424e6}
+.shot{display:block;width:100%;padding:0;background:var(--card);border-radius:16px;overflow:hidden;text-align:left}.shot video{display:block;width:100%;height:auto}
+.cap{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px 13px}.cap b{font-weight:600}.cap span{color:var(--dim);font-size:15px;white-space:nowrap}.open .cap span{color:var(--go)}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:22px;width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#080120e6}
 .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;padding:24px}.in video{width:100%;max-height:72dvh;object-fit:contain;border-radius:14px;background:var(--night);position:sticky;top:24px}
-.in h3{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin:0 0 4px;padding-right:60px}.in p{margin:0 0 16px;color:var(--dim)}
+.in h3{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin:0 0 4px;padding-right:60px}.in p{margin:0 0 16px;color:var(--dim)}.in .cta{width:100%}
 pre{white-space:pre-wrap;font:inherit;font-size:16px;line-height:1.55;margin:18px 0 0;overflow-wrap:anywhere}.x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:12px;background:var(--btn);font-size:22px;z-index:2}
-.in .big{margin-top:0}
-footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);font-size:15px}
-@media(max-width:900px){header{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:36px}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.in{grid-template-columns:minmax(0,1fr)}.in video{position:static;max-height:46dvh}}
-@media(max-width:560px){.wall{grid-template-columns:minmax(0,1fr)}.gate{padding:20px 16px}}
+a{color:var(--link)}footer{border-top:1px solid #34207a;padding-block:24px 40px;color:var(--dim);font-size:15px}
+@media(hover:hover){.tag:hover{background:#4b2cb0}.tag.next:hover{background:#ffe27a}.tag.on:hover{background:#e6deff}.cta:hover{background:#ffe27a}.cta.w:hover{background:#e6deff}}
+@media(max-width:899px){.view h1{position:static}.top{padding:24px 20px 20px;background:var(--night)}.top h1{text-wrap:balance;font-size:clamp(40px,11.4vw,64px)}.view .tag{display:none}
+.bar{grid-template-columns:minmax(0,1fr);padding:18px 20px 8px;gap:16px}.dots{order:-1}.bar [role=status]{min-height:78px}.dots b{flex:1}.acts{flex-direction:column-reverse}.about{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.in{grid-template-columns:minmax(0,1fr)}.in video{position:static;max-height:46dvh}}
+@media(max-width:560px){.wall{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.logos{display:flex;flex-wrap:wrap;gap:16px clamp(20px,3vw,40px);margin:30px 0 0}.logos figure{margin:0}.logos figcaption{color:var(--dim);font-size:15px;margin:0 0 6px}.logos img{display:block;height:44px;width:auto}.logos .gpt{margin-left:-7px}</style>
+</style>
+<div class="top" id="top"></div>
+<div class="view" id="view"><div class="room" id="room"><img src="room.png" alt="A dark pixel art lab at night: a chalkboard, a glass jar on the window sill, an old TV, a brass drum and an empty stool."><canvas id="dark"></canvas><canvas id="front"></canvas></div><h1 id="h1">Nothing here was filmed.</h1></div>
+<section class="bar" id="bar" aria-label="Unlock the prompts"><div role="status"><h2 id="t1"></h2><p id="t2"></p></div><div class="dots" id="dots" aria-hidden="true"></div><div class="acts"><button class="cta w" id="get" hidden>Get the prompt</button><a class="cta" id="next" target="_blank" rel="noopener"></a><a class="cta w" id="mine" target="_blank" rel="noopener" hidden>Post yours</a><button class="cta" id="all" hidden>Copy all six prompts</button></div></section>
 <div class="wrap">
-<header>
-  <div><h1>Nothing here was filmed.</h1><p class="lead"><b>Six shots, each one-shotted in code, then polished a bit.</b> No camera, no 3D app, no AI video. You can make anything you want with just code. Start with these prompts, and put your own profile picture in every one.</p><div class="logos"><figure><figcaption>Made with</figcaption><img src="logos/claude-code.svg" alt="Claude Code"></figure><figure><figcaption>Also try them in</figcaption><img class="gpt" src="logos/chatgpt.svg" alt="ChatGPT"></figure></div></div>
-  <div><svg class="me" id="me" viewBox="0 0 13 16" aria-hidden="true"></svg><section class="gate" id="gate" aria-labelledby="gh">
-    <div id="locked"><h2 id="gh">Five taps to open the prompts</h2><ol id="steps"></ol>
-      <button class="big" id="unlock" disabled>Open the prompts</button>
-      <p class="fine">No sign-in. This page can't see your X account, so it takes your word for it.</p></div>
-    <div id="opened" hidden><h2>They're yours.</h2><p class="fine" style="margin:0">Pick any shot below, or take all six. Each one took Claude Code 15 to 60 minutes to build. New to this? Start with <a href="https://gist.github.com/marsic3/cf29ab1506ff6289145e774b772fda14" target="_blank" rel="noopener">the setup file</a>.</p>
-      <button class="big" id="all">Copy all six prompts</button></div>
-    <p class="fine" id="say" role="status"></p>
-  </section></div>
-</header>
+<section class="about"><p class="lead"><b>Six shots, each one-shotted in code, then polished a bit.</b> No camera, no 3D app, no AI video. You can make anything you want with just code. Start with these prompts, and put your own profile picture in every one.</p><div class="logos"><figure><figcaption>Made with</figcaption><img src="logos/claude-code.svg" alt="Claude Code"></figure><figure><figcaption>Also try them in</figcaption><img class="gpt" src="logos/chatgpt.svg" alt="ChatGPT"></figure></div></section>
 <main class="wall" id="wall"></main>
 <footer>Made by <a href="https://x.com/marsic33">@marsic33</a> for <a href="https://1tap.trade/?utm_source=prompts">1tap</a>, a game on the live SOL price.</footer>
 </div>
-<dialog id="d" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><div class="in"><video id="dv" muted loop playsinline></video><div><h3 id="dt"></h3><p id="how"></p><button class="big" id="copy">Copy the prompt</button><pre id="dp"></pre></div></div></dialog>
+<dialog id="d" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><div class="in"><video id="dv" muted loop playsinline></video><div><h3 id="dt"></h3><p id="how"></p><button class="cta" id="copy">Copy the prompt</button><pre id="dp"></pre></div></div></dialog>
 <script type="module">
 import { SHOTS, RULES } from './prompts.js'
 import { POST } from './config.js'
-const $ = i => document.getElementById(i), id = POST.match(/status\/(\d+)/)?.[1], post = POST || 'https://x.com/marsic33', X = 'https://x.com/intent/'
+import { makeRoom, OBJ, W, H } from './room.js'
+const $ = i => document.getElementById(i), id = POST.match(/status\/(\d+)/)?.[1], post = POST || 'https://x.com/marsic33', X = 'https://x.com/intent/', calm = matchMedia('(prefers-reduced-motion:reduce)').matches
+// Each step wakes one object, and that object's film gives up its prompt. The banner film comes last.
 const STEPS = [
-  ['f1', 'Follow @marsic33', 'Follow', X + 'follow?screen_name=marsic33'],
-  ['f2', 'Follow @1taptrade', 'Follow', X + 'follow?screen_name=1taptrade'],
-  ['like', 'Like the post', 'Like', id ? X + 'like?tweet_id=' + id : post],
-  ['rt', 'Repost it', 'Repost', id ? X + 'retweet?tweet_id=' + id : post],
-  ['bm', 'Bookmark it', 'Bookmark', post]]
-let st = { done: [], open: false }; try { st = { ...st, ...JSON.parse(localStorage.shots || '{}') } } catch { }
-const save = () => { try { localStorage.shots = JSON.stringify(st) } catch { } }
-const text = s => `${s.prompt}\n\n${RULES}`
-for (const [k, t, b, href] of STEPS) {
-  const li = document.createElement('li'); li.dataset.k = k; li.innerHTML = `<span class="box"></span><span class="t">${t}</span><a class="go" target="_blank" rel="noopener" href="${href}" aria-label="${t}">${b}</a>`
-  li.querySelector('a').onclick = () => { if (!st.done.includes(k)) st.done.push(k); save(); paint() }; $('steps').append(li)
+  { k: 'chalk', go: 'Follow @marsic33', short: 'Follow to open', ask: 'Wake the chalkboard', woke: 'The chalkboard drew him.', href: X + 'follow?screen_name=marsic33' },
+  { k: 'jar', go: 'Follow @1taptrade', short: 'Follow 1tap to open', ask: 'Look in the jar', woke: 'He was in the jar.', href: X + 'follow?screen_name=1taptrade' },
+  { k: 'tv', go: 'Like the post', short: 'Like to open', ask: 'Turn on the TV', woke: "The TV is on, and he's in it.", href: id ? X + 'like?tweet_id=' + id : post },
+  { k: 'drum', go: 'Repost it', short: 'Repost to open', ask: 'Spin the drum', woke: "Look at him run.", href: id ? X + 'retweet?tweet_id=' + id : post },
+  { k: 'cubes', go: 'Bookmark it', short: 'Bookmark to open', ask: 'Wake the magnets', woke: 'The magnets built him.', href: post }]
+let st = { done: [], pending: '' }; try { st = { ...st, ...JSON.parse(localStorage.room || '{}') } } catch { }
+const save = () => { try { localStorage.room = JSON.stringify(st) } catch { } }, has = k => st.done.includes(k), shot = k => SHOTS.find(s => s.id === k), next = () => STEPS.find(s => !has(s.k)), text = s => `${s.prompt}\n\n${RULES}`
+const clock = () => performance.now() / 1000 + 10, room = makeRoom($('dark'), $('front'), calm)
+let last = '', focus = '', timers = []
+for (const k of st.done) room.wake(k, -99)
+
+// Tags in the room and films on the wall
+const tags = {}
+for (const k in OBJ) {
+  const s = STEPS.find(s => s.k === k), a = document.createElement('a'), b = document.createElement('button'); a.className = 'tag'; b.className = 'tag on'; b.textContent = 'Get the prompt'; b.setAttribute('aria-label', 'Get the prompt: ' + shot(k).name); b.onclick = () => show(shot(k))
+  if (s) { a.textContent = s.go; a.href = s.href; a.target = '_blank'; a.rel = 'noopener'; a.onclick = () => start(s) } tags[k] = { a, b, s }; $('view').append(a, b)
 }
 for (const s of SHOTS) {
-  const b = document.createElement('button'), [w, h] = [1080, 1350]; b.className = 'shot'
-  b.innerHTML = `<video muted loop playsinline preload="none" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" poster="clips/${s.id}.jpg" src="clips/${s.id}.mp4"></video><div class="cap"><b>${s.name}</b><span></span></div>`
-  b.onclick = () => st.open ? show(s) : ($('gate').scrollIntoView({ block: 'center' }), $('say').textContent = 'Finish the five steps to open this prompt.'); $('wall').append(b)
+  const b = document.createElement('button'); b.className = 'shot'; b.dataset.k = s.id
+  b.innerHTML = `<video muted loop playsinline preload="none" width="1080" height="1350" style="aspect-ratio:1080/1350" poster="clips/${s.id}.jpg" src="clips/${s.id}.mp4"></video><div class="cap"><b>${s.name}</b><span></span></div>`
+  b.onclick = () => { if (has(s.id)) return show(s); const p = STEPS.find(x => x.k === s.id); scrollTo({ top: 0 }); focus = p ? s.id : next().k; $('t1').textContent = p ? p.ask : 'This one opens last'; $('t2').textContent = p ? `${p.go} to open “${s.name}”.` : 'Wake the other five and he shows up himself.'; if (p) setNext(p) }; $('wall').append(b)
 }
-// me, from my profile picture. The eyes follow you.
-const G = '...KKKKKK....|..KKKKKKKKK..|.KKKKKKKKKKK.|.KKKKKKKKKKKK|.KKKKKKKKKKKK|.KKKKKKKKKKKK|.KKKKKKKKKKKK|..KKKKKKKKKK.|...KKKKKKKK..|....KKKKKKK..|...KKKKKKK...|..KgKKKKKKK..|.KgGGGGGGGGK.|KgGGGGGGGGGGK|KGGGGGGGGKWGG|KGGGGGGGGGGGG'.split('|'), C = { K: '#000', G: '#335204', g: '#1c3002', W: '#fff' }
-$('me').innerHTML = G.map((r, y) => [...r].map((c, x) => C[c] ? `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[c]}"/>` : '').join('')).join('') + '<g id="eyes"><rect x="5" y="4" width="2" height="2" fill="#fff"/><rect x="9" y="4" width="2" height="2" fill="#fff"/></g>'
-addEventListener('pointermove', e => { const r = $('me').getBoundingClientRect(), dx = e.clientX - r.left - r.width * .6, dy = e.clientY - r.top - r.height * .3, s = v => Math.abs(v) < 60 ? 0 : Math.sign(v); $('eyes').setAttribute('transform', `translate(${s(dx)} ${s(dy)})`) })
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !calm ? e.target.play().catch(() => { }) : e.target.pause()), { threshold: .15 }); document.querySelectorAll('.shot video').forEach(v => io.observe(v))
-function paint() {
-  for (const li of $('steps').children) li.classList.toggle('done', st.done.includes(li.dataset.k))
-  const left = STEPS.length - st.done.length; $('unlock').disabled = left > 0; $('unlock').textContent = left > 0 ? `${left} to go` : 'Open the prompts'
-  $('locked').hidden = st.open; $('opened').hidden = !st.open; document.querySelectorAll('.shot').forEach(b => { b.classList.toggle('open', st.open); b.querySelector('span').textContent = st.open ? 'Get the prompt' : 'Locked' })
+
+// A step opens X. The object wakes when you come back, so you see it happen.
+let left = false
+function start(s) { st.pending = s.k; save(); left = false; focus = s.k; setTimeout(() => { if (!left && !document.hidden) back() }, 1800) }
+function back() { const k = st.pending; if (!k) return; st.pending = ''; save(); setTimeout(() => wake(k), 350) }
+document.addEventListener('visibilitychange', () => { if (document.hidden) left = true; else if (left) back() })
+function wake(k) {
+  if (has(k)) return; timers.forEach(clearTimeout); st.done.push(k); last = k; focus = k; if (!next()) st.done.push('lab'); save(); room.wake(k, clock())
+  if (scrollY > innerHeight * .5) scrollTo({ top: 0 }); paint()
+  if (next()) timers = [setTimeout(() => { focus = next().k; paint() }, calm ? 0 : 4200)]
+  else timers = [setTimeout(() => { last = focus = 'lab'; room.wake('lab', clock()); paint() }, calm ? 0 : 3400)]
 }
-$('unlock').onclick = () => { st.open = true; save(); $('say').textContent = ''; paint() }
+function setNext(s) { $('next').textContent = s.go; $('next').href = s.href; $('next').onclick = () => start(s) }
+function paint() {
+  const n = STEPS.filter(s => has(s.k)).length, nx = next(), over = room.awake('lab'), s = STEPS.find(s => s.k === last), left = STEPS.length - n
+  $('dots').innerHTML = STEPS.map((_, i) => `<b class="${i < n ? 'y' : ''}"></b>`).join('')
+  $('t1').textContent = over ? "He's awake." : s && focus === last ? s.woke : n ? `${n} of 5 awake` : "Somebody's in here."
+  if (over) $('t2').innerHTML = 'All six prompts are yours. New to this? Start with <a href="https://gist.github.com/marsic3/cf29ab1506ff6289145e774b772fda14" target="_blank" rel="noopener">the setup file</a>.'
+  else $('t2').textContent = !nx ? 'Now watch the stool.' : s && focus === last ? `Its prompt is yours. ${left === 1 ? 'One more' : left + ' more'} and he comes out.` : n ? `${nx.ask}: ${nx.go[0].toLowerCase() + nx.go.slice(1)}.` : "Every tap wakes one thing and gives you its prompt. No sign-in: this page can't see your X account, so it takes your word for it."
+  $('get').hidden = !last || over && last !== 'lab'; $('get').textContent = last && focus !== last ? 'Get the last prompt' : 'Get the prompt'; $('get').onclick = () => show(shot(last)); $('next').hidden = !nx; if (nx) setNext(nx); $('all').hidden = !over; $('mine').hidden = !over; if (over) $('get').hidden = true
+  for (const k in tags) { const { a, b, s } = tags[k], on = k === 'lab' ? over : has(k); a.hidden = on || !s; b.hidden = !on; a.classList.toggle('next', s === nx) }
+  document.querySelectorAll('.shot').forEach(b => { const on = has(b.dataset.k); b.classList.toggle('open', on); b.querySelector('span').textContent = on ? 'Get the prompt' : STEPS.find(s => s.k === b.dataset.k)?.short || 'Opens last' })
+}
+$('mine').href = X + 'post?text=' + encodeURIComponent("i'm in the TV now. made with @marsic33's prompts, all in code.\n\nmarsic3.github.io/nothing-was-filmed")
+
+// Camera: the whole room on a big screen, one object at a time on a phone.
+let cam = null, vw = 0, vh = 0, small = false, wide = !st.done.length && !st.pending
+function size() {
+  vw = document.documentElement.clientWidth; small = vw < 900; (small ? $('top') : $('view')).append($('h1'))
+  vh = Math.round(small ? Math.min(innerHeight * .46, vw * 1.15) : Math.min(vw / 975 * H, Math.max(420, innerHeight - $('bar').offsetHeight))); $('view').style.height = vh + 'px'; cam = null
+}
+function target() {
+  let k, cx, cy; if (!small) { k = Math.max(vh / H, vw / W); cx = 749; cy = 0 } else if (wide) { k = vh / H; cx = 985; cy = H / 2 } else { const c = OBJ[focus || (next() ? next().k : 'lab')].cam; k = Math.max(vw / c[2], vh / H); cx = c[0]; cy = c[1] }
+  const w = vw / k, h = vh / k; return [k, Math.max(0, Math.min(W - w, cx - w / 2)), Math.max(0, Math.min(H - h, cy - h / 2))]
+}
+function place() {
+  const t = target(); cam = !cam || calm ? t : cam.map((v, i) => Math.abs(t[i] - v) < .002 ? t[i] : v + (t[i] - v) * .11); const [k, x, y] = cam
+  $('room').style.transform = `translate(${-x * k}px,${-y * k}px) scale(${k})`
+  if (!small) { Object.assign($('h1').style, { left: (735 - x) * k + 'px', top: (26 - y) * k + 'px', fontSize: 46 * k + 'px' }); for (const q in tags) for (const e of [tags[q].a, tags[q].b]) if (!e.hidden) e.style.transform = `translate(${Math.min((OBJ[q].tag[0] - x) * k, vw - (e.w ||= e.offsetWidth) / 2 - 10)}px,${(OBJ[q].tag[1] - y) * k}px) translate(-50%,0)` } else $('h1').style = ''
+}
+$('view').addEventListener('click', e => { if (!small || e.target.closest('.tag')) return; const k = focus || next()?.k || 'lab'; if (has(k)) show(shot(k)) })
+addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !cam) return; const r = $('view').getBoundingClientRect(); Object.assign(room.ptr, { on: true, x: (e.clientX - r.left) / cam[0] + cam[1], y: (e.clientY - r.top) / cam[0] + cam[2] }) })
+let seen = true, prev = 0; new IntersectionObserver(e => seen = e[0].isIntersecting).observe($('view'))
+function loop(ms) { requestAnimationFrame(loop); if (!seen || ms - prev < 15) return; prev = ms; place(); room.frame(clock()) }
 async function copy(t, btn, label) { try { await navigator.clipboard.writeText(t); btn.textContent = 'Copied. Paste it into Claude Code' } catch { btn.textContent = "Couldn't copy. Select the text instead" } setTimeout(() => btn.textContent = label, 2400) }
 $('all').onclick = e => copy(SHOTS.map((s, i) => `# ${i + 1}. ${s.name}\n\n${s.prompt}`).join('\n\n---\n\n') + `\n\n---\n\n# Rules for every shot\n\n${RULES}`, e.target, 'Copy all six prompts')
 function show(s) { $('how').textContent = s.prompt.startsWith('REFERENCES') ? 'Save your profile picture as pfp.png in an empty folder, and your banner as banner.png if you have one. Then paste this into Claude Code there.' : 'Paste this into Claude Code in an empty folder.'; $('dt').textContent = s.name; $('dp').textContent = text(s); $('dv').poster = `clips/${s.id}.jpg`; $('dv').src = `clips/${s.id}.mp4`; $('copy').onclick = e => copy(text(s), e.target, 'Copy the prompt'); $('d').showModal(); $('d').scrollTop = 0; if (!calm) $('dv').play().catch(() => { }) }
 $('dx').onclick = () => $('d').close(); $('d').onclick = e => e.target === $('d') && $('d').close(); $('d').onclose = () => $('dv').pause()
-paint()
+if (st.done.length) last = st.done.at(-1); focus = next() ? next().k : 'lab'
+paint(); size(); addEventListener('resize', () => { const w = vw, h = innerHeight; if (document.documentElement.clientWidth !== w || !small) size() }); requestAnimationFrame(loop)
+if (st.pending) back(); if (wide) setTimeout(() => wide = false, 1700)
 </script>
