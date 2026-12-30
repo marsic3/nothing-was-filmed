@@ -48,14 +48,14 @@ footer{border-top:1px solid #4a2ba8;padding-block:24px 40px;color:var(--dim);fon
       <p class="fine">No sign-in. This page can't see your X account, so it takes your word for it.</p></div>
     <div id="opened" hidden><h2>They're yours.</h2><p class="fine" style="margin:0">Pick any joke below, or take all six. In my two test runs, Claude Code needed about 6 minutes per film. New to this? Start with <a href="https://gist.github.com/marsic3/cf29ab1506ff6289145e774b772fda14" target="_blank" rel="noopener">the setup file</a>.</p>
       <button class="big" id="all">Copy all six prompts</button>
-      <div class="yours"><span>Made one with your pfp?</span><a class="go" id="yours" target="_blank" rel="noopener">Post yours</a></div></div>
+      <div class="yours"><span>Made one with your pfp?</span><a class="go post" id="yours" target="_blank" rel="noopener">Post yours</a></div></div>
     <p class="fine" id="say" role="status"></p>
   </section></div>
 </header>
 <main class="wall" id="wall"></main>
 <footer>Made by <a href="https://x.com/marsic33">@marsic33</a> for <a href="https://1tap.trade/?utm_source=prompts">1tap</a>, a game on the live SOL price.</footer>
 </div>
-<dialog id="d" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><div class="in"><video id="dv" loop playsinline controls></video><div><h3 id="dt"></h3><p id="how"></p><button class="big" id="copy">Copy the prompt</button><pre id="dp"></pre></div></div></dialog>
+<dialog id="d" aria-labelledby="dt"><button class="x" id="dx" aria-label="Close">×</button><div class="in"><video id="dv" loop playsinline controls></video><div><h3 id="dt"></h3><p id="how"></p><button class="big" id="copy">Copy the prompt</button><div class="yours" id="after" role="status" hidden><span>Post it when it’s done.</span><a class="go post" target="_blank" rel="noopener">Post yours</a></div><pre id="dp"></pre></div></div></dialog>
 <script type="module">
 import { SHOTS, RULES } from './prompts.js'
 import { POST } from './config.js'
@@ -87,11 +87,11 @@ function paint() {
   $('locked').hidden = st.open; $('opened').hidden = !st.open; document.querySelectorAll('.shot').forEach(b => { b.classList.toggle('open', st.open); b.querySelector('span').textContent = st.open ? 'Get the prompt' : 'Locked' })
 }
 // quotes the post once its link is in config.js; until then it shares this page
-$('yours').href = X + 'post?' + new URLSearchParams({ text: 'My pfp can act.', url: POST || 'https://marsic3.github.io/nothing-was-filmed/' })
+document.querySelectorAll('.post').forEach(a => a.href = X + 'post?' + new URLSearchParams({ text: 'My pfp can act.', url: POST || 'https://marsic3.github.io/nothing-was-filmed/' }))
 $('unlock').onclick = () => { st.open = true; save(); $('say').textContent = ''; paint() }
 async function copy(t, btn, label) { try { await navigator.clipboard.writeText(t); btn.textContent = 'Copied. Paste it into Claude Code' } catch { btn.textContent = "Couldn't copy. Select the text instead" } setTimeout(() => btn.textContent = label, 2400) }
 $('all').onclick = e => copy(SHOTS.map((s, i) => `# ${i + 1}. ${s.name}\n\n${s.prompt}`).join('\n\n---\n\n') + `\n\n---\n\n# Rules for every film\n\n${RULES}`, e.target, 'Copy all six prompts')
-function show(s) { $('how').textContent = 'Save your NFT or profile picture as pfp.png in an empty folder. Then paste this into Claude Code there.'; $('dt').textContent = s.name; $('dp').textContent = text(s); $('dv').poster = `clips/${s.id}.jpg`; $('dv').src = `clips/${s.id}.mp4`; $('copy').onclick = e => copy(text(s), e.target, 'Copy the prompt'); $('d').showModal(); $('d').scrollTop = 0; if (!calm) $('dv').play().catch(() => { }) }
+function show(s) { $('how').textContent = 'Save your NFT or profile picture as pfp.png in an empty folder. Then paste this into Claude Code there.'; $('dt').textContent = s.name; $('dp').textContent = text(s); $('dv').poster = `clips/${s.id}.jpg`; $('dv').src = `clips/${s.id}.mp4`; $('after').hidden = true; $('copy').onclick = e => { copy(text(s), e.target, 'Copy the prompt'); $('after').hidden = false }; $('d').showModal(); $('d').scrollTop = 0; if (!calm) $('dv').play().catch(() => { }) }
 $('dx').onclick = () => $('d').close(); $('d').onclick = e => e.target === $('d') && $('d').close(); $('d').onclose = () => $('dv').pause()
 paint()
 </script>
